@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2D9D78">
+  <title>SolvaPOS — Interactive Demo (Kasir &amp; Inventori UMKM)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/jpeg" href="assets/img/brand/solvapos-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="demo.html" class="brand">
+        <span class="brand-logo-wrap" aria-hidden="true">
+          <img src="assets/img/brand/solvapos-logo.jpg" alt="" class="brand-logo-img">
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">SolvaPOS</span>
+          <span class="brand-sub">Interactive Demo</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi demo">
+        <button type="button" class="nav-item is-active" data-demo-tab="pos">Kasir</button>
+        <button type="button" class="nav-item" data-demo-tab="dashboard" id="tabDashboardBtn">Dashboard Pemilik</button>
+        <button type="button" class="nav-item" data-demo-tab="history">Riwayat Nota</button>
+      </nav>
+
+      <div class="user-bar">
+        <button type="button" class="btn btn-ghost btn-sm" id="demoRoleToggle" title="Ganti peran Pemilik / Kasir">
+          Peran: Pemilik
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="openTourBtn">Panduan</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="installAppBtn">Install App</button>
+        <button type="button" class="btn-link" id="resetDemoBtn" title="Reset data demo">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- TAB 1: POS KASIR -->
+    <section id="viewPos" class="pos-layout">
+      <div class="pos-catalog">
+        <div class="catalog-top-bar">
+          <div class="category-pills" id="demoCategoryBar" role="tablist" aria-label="Filter kategori"></div>
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <label for="demoSearch" class="sr-only">Cari menu</label>
+            <input id="demoSearch" type="search" placeholder="Cari menu atau SKU (/)..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="pos-meta-strip">
+          <div class="pos-meta-left">
+            <span>Mode Demo Interaktif · Omzet <strong class="num-sans" id="demoTodayRev">Rp 0</strong></span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span><strong class="num-sans" id="demoTodayTx">0</strong> nota</span>
+          </div>
+          <span class="low-stock-link" id="demoLowBadge" hidden></span>
+        </div>
+
+        <div class="product-grid" id="demoProductGrid"></div>
+        <p class="empty-note" id="demoCatalogEmpty" hidden>Tidak ada menu yang cocok dengan pencarian.</p>
+      </div>
+
+      <aside class="pos-cart" id="demoCartPanel" aria-label="Keranjang demo">
+        <div class="cart-head">
+          <div class="cart-head-title">
+            <h2>Pesanan</h2>
+            <span class="cart-count-pill" id="demoCartCount">0 item</span>
+          </div>
+          <div class="cart-head-actions">
+            <button type="button" class="btn-link" id="demoClearCart">Reset</button>
+            <button type="button" class="btn btn-ghost btn-sm mobile-only" id="demoCloseCart">Tutup</button>
+          </div>
+        </div>
+
+        <div class="cart-mode-bar">
+          <div class="order-type-row" role="group" aria-label="Jenis pesanan">
+            <button type="button" class="order-type-btn is-active" data-demo-otype="Dine In">Dine In</button>
+            <button type="button" class="order-type-btn" data-demo-otype="Take Away">Take Away</button>
+          </div>
+          <div class="field-compact">
+            <label for="demoCustomer">Atas Nama / No. Meja</label>
+            <input id="demoCustomer" class="compact-input" type="text" value="" maxlength="60" placeholder="Cth: Budi · Meja 04 (default: Umum)">
+          </div>
+        </div>
+
+        <div class="cart-items" id="demoCartItems"></div>
+
+        <form class="cart-checkout" id="demoCheckoutForm" novalidate>
+          <div class="segmented" role="group" aria-label="Metode pembayaran">
+            <button type="button" class="seg-btn is-active" data-demo-pay="cash">Tunai</button>
+            <button type="button" class="seg-btn" data-demo-pay="qris">QRIS</button>
+            <button type="button" class="seg-btn" data-demo-pay="transfer">Transfer</button>
+          </div>
+
+          <div class="checkout-row-pair">
+            <div class="field-compact">
+              <label for="demoDiscount">Diskon</label>
+              <input id="demoDiscount" type="number" min="0" step="500" value="0" inputmode="numeric">
+            </div>
+            <div class="field-compact" id="demoPaidWrap">
+              <label for="demoPaid">Bayar</label>
+              <input id="demoPaid" type="number" min="0" step="500" value="0" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="quick-cash" id="demoQuickCash">
+            <button type="button" class="quick-chip" data-cash="exact">Pas</button>
+            <button type="button" class="quick-chip" data-cash="20000">20rb</button>
+            <button type="button" class="quick-chip" data-cash="50000">50rb</button>
+            <button type="button" class="quick-chip" data-cash="100000">100rb</button>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-line small">
+              <span class="muted">Subtotal</span>
+              <span class="num-sans" id="demoSubtotal">Rp 0</span>
+            </div>
+            <div class="summary-line summary-total">
+              <span>Total</span>
+              <span class="num-sans" id="demoTotal">Rp 0</span>
+            </div>
+            <div class="summary-line summary-change small">
+              <span>Kembalian</span>
+              <span class="num-sans" id="demoChange">Rp 0</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="demoSubmitBtn" disabled>
+            Bayar &amp; Lihat Struk
+          </button>
+        </form>
+      </aside>
+    </section>
+
+    <!-- TAB 2: DASHBOARD PEMILIK -->
+    <section id="viewDashboard" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Dashboard Pemilik (Demo)</h1>
+          <p class="muted">Ringkasan omzet, estimasi laba kotor, dan stok menipis tersinkron otomatis dari transaksi demo.</p>
+        </div>
+      </div>
+      <div class="metric-strip" id="demoMetricStrip"></div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Stok Menu Saat Ini</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Menu</th>
+                <th>Kategori</th>
+                <th class="num">Harga Jual</th>
+                <th class="num">Stok Tersisa</th>
+                <th class="num">Aksi Cepat</th>
+              </tr>
+            </thead>
+            <tbody id="demoStockTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RIWAYAT NOTA -->
+    <section id="viewHistory" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Riwayat Transaksi Demo</h1>
+          <p class="muted">Semua transaksi yang kamu coba di sesi browser ini tercatat otomatis di sini.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No. Nota</th>
+                <th>Waktu</th>
+                <th>Pelanggan</th>
+                <th>Pesanan</th>
+                <th>Metode</th>
+                <th class="num">Total</th>
+                <th class="num">Struk</th>
+              </tr>
+            </thead>
+            <tbody id="demoHistoryTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mobile-cart-bar">
+    <div>
+      <div class="small muted" id="demoMobileCount">0 item</div>
+      <div class="num-sans mobile-bar-total" id="demoMobileTotal">Rp 0</div>
+    </div>
+    <button type="button" class="btn btn-primary" id="demoOpenCart">Lihat Pesanan</button>
+  </div>
+
+  <!-- Struk Modal -->
+  <div class="modal-backdrop" id="demoReceiptModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="demoReceiptTitle">
+      <h2 id="demoReceiptTitle">Struk Digital</h2>
+      <div id="demoReceiptBody" class="receipt-paper" style="max-width:100%;margin:12px 0;box-shadow:none;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" onclick="window.print()">Cetak</button>
+        <button type="button" class="btn btn-ghost" id="demoCloseReceipt">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding Tour Modal -->
+  <div class="modal-backdrop" id="onboardingModal" data-role="owner" hidden>
+    <div class="modal-card tour-card" role="dialog" aria-modal="true" aria-labelledby="tourStepTitle">
+      <div class="tour-head">
+        <span class="tour-badge mono" id="tourStepBadge">LANGKAH 1 / 4</span>
+        <button type="button" class="btn-link" id="tourSkipBtn">Lewati</button>
+      </div>
+      <h2 id="tourStepTitle">Selamat Datang di SolvaPOS Demo</h2>
+      <p class="tour-desc" id="tourStepDesc"></p>
+      <div class="tour-tip" id="tourStepTip"></div>
+      <div class="tour-foot">
+        <div class="tour-dots" id="tourDots"></div>
+        <div class="tour-nav">
+          <button type="button" class="btn btn-ghost btn-sm" id="tourPrevBtn">Kembali</button>
+          <button type="button" class="btn btn-primary btn-sm" id="tourNextBtn">Lanjut</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install App Guide Modal -->
+  <div class="modal-backdrop" id="installGuideModal" hidden>
+    <div class="modal-card tour-card" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+      <div class="tour-head">
+        <span class="tour-badge mono">INSTALL APP · WINDOWS &amp; HP</span>
+        <button type="button" class="btn-link" id="closeInstallGuideBtn">Tutup</button>
+      </div>
+      <h2 id="installGuideTitle">Pasang SolvaPOS di Desktop Windows</h2>
+      <p class="tour-desc">SolvaPOS mendukung PWA sehingga bisa di-install langsung jadi aplikasi desktop Windows mandiri (tanpa bar browser) dan punya ikon sendiri di Start Menu.</p>
+      <ol class="install-steps">
+        <li>Buka SolvaPOS lewat <strong>Google Chrome</strong> atau <strong>Microsoft Edge</strong>.</li>
+        <li>Klik ikon <strong>Install</strong> di pojok kanan address bar (atau menu titik tiga &rarr; <em>Install SolvaPOS</em>).</li>
+        <li>Klik <strong>Install</strong> &mdash; aplikasi langsung terpasang di Desktop Windows &amp; Start Menu.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="assets/js/onboarding.js" defer></script>
+  <script src="assets/js/demo.js" defer></script>
+</body>
+</html>

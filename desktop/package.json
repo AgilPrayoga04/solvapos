@@ -1,0 +1,52 @@
+{
+  "name": "solvapos-desktop",
+  "version": "1.0.0",
+  "description": "SolvaPOS — Aplikasi Kasir & Inventori UMKM untuk Desktop Windows",
+  "author": "Agil Prayoga (gillz.dev)",
+  "main": "main.js",
+  "scripts": {
+    "sync": "node sync-web.js",
+    "start": "node sync-web.js && electron .",
+    "build:exe": "node sync-web.js && electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "dev.gillz.solvapos",
+    "productName": "SolvaPOS",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "build/icon.png",
+      "app/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SolvaPOS"
+    },
+    "portable": {
+      "artifactName": "SolvaPOS-Portable-${version}.exe"
+    }
+  }
+}

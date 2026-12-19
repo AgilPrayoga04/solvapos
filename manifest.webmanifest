@@ -1,0 +1,19 @@
+{
+  "name": "SolvaPOS — Kasir & Inventori UMKM",
+  "short_name": "SolvaPOS",
+  "description": "Aplikasi Kasir & Inventori modern untuk kedai kopi dan UMKM lokal.",
+  "start_url": "./index.php",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#DCE8E4",
+  "theme_color": "#2D9D78",
+  "icons": [
+    {
+      "src": "./assets/img/brand/solvapos-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

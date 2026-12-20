@@ -7,10 +7,10 @@ Aplikasi web & desktop kasir (Point of Sale) + manajemen inventori ringan untuk 
 
 ## Preview Tampilan
 
-### Layar Kasir (POS) — Glass UI & Split-Pane Scroll
+### Layar Kasir (POS) - Glass UI & Split-Pane Scroll
 ![Layar Kasir SolvaPOS](./assets/img/screenshots/pos-kasir.png)
 
-### Dashboard Pemilik — Omzet, Laba Kotor & Stok Real-Time
+### Dashboard Pemilik - Omzet, Laba Kotor & Stok Real-Time
 ![Dashboard Pemilik SolvaPOS](./assets/img/screenshots/dashboard-owner.png)
 
 ## Fitur Utama

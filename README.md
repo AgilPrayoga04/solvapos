@@ -1,4 +1,4 @@
-# SolvaPOS — Kasir & Inventori UMKM
+# SolvaPOS - Kasir & Inventori UMKM
 
 Aplikasi web & desktop kasir (Point of Sale) + manajemen inventori ringan untuk kedai kopi dan UMKM lokal, dibangun dengan **PHP Native**, **MySQL InnoDB (PDO)**, **Vanilla JavaScript**, **PWA**, dan **Electron (Windows `.exe`)**.
 
